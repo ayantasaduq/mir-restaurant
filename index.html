@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mir Restaurant — Indian Cuisine</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #29251f;
+      background: #faf7f0;
+    }
+    header {
+      min-height: 90vh;
+      color: white;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      background:
+        linear-gradient(#17130db3, #17130d80),
+        url("https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a { color: white; text-decoration: none; margin-left: 22px; }
+    .logo { font-weight: bold; font-size: 1.25rem; letter-spacing: 1px; }
+    .hero h1 { font-family: Georgia, serif; font-size: clamp(3rem, 8vw, 6rem); margin: 0 0 12px; }
+    .hero p { font-size: 1.1rem; }
+    .button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 14px 24px;
+      color: #fff;
+      background: #a64b2a;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    section { padding: 72px 8%; }
+    h2 { font: 2.4rem Georgia, serif; text-align: center; margin: 0 0 14px; }
+    .intro { text-align: center; max-width: 650px; margin: 0 auto 38px; line-height: 1.7; }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      max-width: 1050px;
+      margin: auto;
+    }
+    .dish {
+      overflow: hidden;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 5px 20px #0000000d;
+    }
+    .dish img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .dish-content { padding: 20px 24px 24px; }
+    .dish h3 { margin: 0 0 8px; }
+    .dish p { color: #716b62; line-height: 1.5; }
+    .price { color: #a64b2a; font-weight: bold; }
+    .contact { background: #29251f; color: white; text-align: center; }
+    .contact p { line-height: 1.8; }
+    footer { padding: 20px; text-align: center; color: #aaa; background: #1d1a16; }
+    @media (max-width: 600px) {
+      nav { padding: 18px 5%; }
+      nav a { margin-left: 6px; font-size: .78rem; }
+      .logo { font-size: .82rem; letter-spacing: .5px; white-space: nowrap; }
+      .hero h1 { font-size: clamp(2rem, 10vw, 3.5rem); }
+      section { padding: 56px 6%; }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <nav>
+      <div class="logo">MIR RESTAURANT</div>
+      <div>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <h1>Indian<br />flavors.</h1>
+      <p>Indian favorites, made fresh and served with warmth.</p>
+      <a class="button" href="#menu">Explore our menu</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>Welcome to Mir</h2>
+    <p class="intro">
+      Discover the vibrant flavors of India, from fragrant biryani and
+      comforting curries to freshly grilled tandoori favorites.
+    </p>
+  </section>
+
+  <section id="menu">
+    <h2>Indian favorites</h2>
+    <p class="intro">A few guest favorites from our kitchen.</p>
+    <div class="menu">
+      <article class="dish">
+        <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Indian curry served with rice" loading="lazy" />
+        <div class="dish-content">
+          <h3>Butter Chicken</h3>
+          <p>Tender chicken in a creamy tomato and butter sauce, served with naan.</p>
+          <span class="price">₹320</span>
+        </div>
+      </article>
+      <article class="dish">
+        <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Indian paneer dish with herbs and spices" loading="lazy" />
+        <div class="dish-content">
+          <h3>Paneer Tikka</h3>
+          <p>Char-grilled paneer with peppers, yogurt, and fragrant spices.</p>
+          <span class="price">₹260</span>
+        </div>
+      </article>
+      <article class="dish">
+        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A plate of fragrant biryani rice" loading="lazy" />
+        <div class="dish-content">
+          <h3>Vegetable Biryani</h3>
+          <p>Basmati rice layered with seasonal vegetables, saffron, and spices.</p>
+          <span class="price">₹280</span>
+        </div>
+      </article>
+      <article class="dish">
+        <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Crispy dosa served with chutney" loading="lazy" />
+        <div class="dish-content">
+          <h3>Masala Dosa</h3>
+          <p>Crisp rice crepe filled with spiced potatoes, with chutneys and sambar.</p>
+          <span class="price">₹220</span>
+        </div>
+      </article>
+      <article class="dish">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Indian thali meal with a variety of dishes" loading="lazy" />
+        <div class="dish-content">
+          <h3>Chole Bhature</h3>
+          <p>Punjabi spiced chickpeas served with fluffy, golden bhature.</p>
+          <span class="price">₹240</span>
+        </div>
+      </article>
+      <article class="dish">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A rich chocolate dessert" loading="lazy" />
+        <div class="dish-content">
+          <h3>Chocolate Brownie</h3>
+          <p>Rich chocolate brownie, baked until fudgy and finished with nuts.</p>
+          <span class="price">₹120</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Visit us</h2>
+    <p>Location, opening hours, and reservations coming soon.</p>
+  </section>
+
+  <footer>© 2026 Mir Restaurant</footer>
+</body>
+</html>
