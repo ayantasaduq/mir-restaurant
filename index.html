@@ -167,6 +167,16 @@
     .dish:hover { transform: translateY(-4px); box-shadow: 0 12px 26px #00000016; }
     .dish[hidden] { display: none; }
     .dish img { display: block; width: 100%; height: 205px; object-fit: cover; }
+    .dish-text::before {
+      display: block;
+      padding: 12px 22px;
+      color: var(--accent-dark);
+      background: var(--cream);
+      content: "NORTH INDIAN FAVORITE";
+      font-size: .72rem;
+      font-weight: bold;
+      letter-spacing: .12em;
+    }
     .dish-content { padding: 20px 22px 22px; }
     .dish h3 { margin: 0 0 8px; font: 1.35rem Georgia, serif; }
     .dish p { min-height: 3em; margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
@@ -247,18 +257,19 @@
       <div class="section-heading">
         <p class="section-kicker">From the Mir menu</p>
         <h2>Indian favorites</h2>
-        <p class="intro">Explore comforting curries, vegetarian favorites, and more.</p>
+        <p class="intro">Explore North Indian classics, vegetarian favorites, and more.</p>
       </div>
       <div class="menu-filters" role="group" aria-label="Filter menu dishes">
         <button type="button" data-filter="all" aria-pressed="true">All dishes</button>
         <button type="button" data-filter="curries" aria-pressed="false">Curries</button>
+        <button type="button" data-filter="north-indian" aria-pressed="false">North Indian</button>
         <button type="button" data-filter="vegetarian" aria-pressed="false">Vegetarian</button>
         <button type="button" data-filter="rice-breads" aria-pressed="false">Rice &amp; breads</button>
         <button type="button" data-filter="dessert" aria-pressed="false">Desserts</button>
       </div>
-      <p class="menu-status" aria-live="polite">Showing all 6 dishes</p>
+      <p class="menu-status" aria-live="polite">Showing all 10 dishes</p>
       <div class="menu">
-        <article class="dish" data-categories="curries">
+        <article class="dish" data-categories="curries north-indian">
           <img src="images/butter-chicken-pot.jpg" alt="Butter chicken curry garnished with cream and herbs in a pan" loading="lazy" />
           <div class="dish-content">
             <h3>Butter Chicken</h3>
@@ -266,12 +277,40 @@
             <div class="dish-bottom"><span class="dish-tag">Curry</span><span class="price">₹320</span></div>
           </div>
         </article>
-        <article class="dish" data-categories="curries">
+        <article class="dish" data-categories="curries north-indian">
           <img src="images/chicken-curry-naan.jpg" alt="Chicken curry served with naan" loading="lazy" />
           <div class="dish-content">
             <h3>Chicken Curry with Naan</h3>
             <p>Tender chicken simmered in a rich spiced tomato curry, served with naan.</p>
             <div class="dish-bottom"><span class="dish-tag">Curry</span><span class="price">₹260</span></div>
+          </div>
+        </article>
+        <article class="dish dish-text" data-categories="curries vegetarian north-indian">
+          <div class="dish-content">
+            <h3>Dal Makhani</h3>
+            <p>Slow-cooked black lentils and kidney beans finished with butter and cream.</p>
+            <div class="dish-bottom"><span class="dish-tag">North Indian · Vegetarian</span><span class="price">₹280</span></div>
+          </div>
+        </article>
+        <article class="dish dish-text" data-categories="vegetarian rice-breads north-indian">
+          <div class="dish-content">
+            <h3>Chole Bhature</h3>
+            <p>Punjabi spiced chickpeas with soft, golden-fried bhature.</p>
+            <div class="dish-bottom"><span class="dish-tag">North Indian · Vegetarian</span><span class="price">₹240</span></div>
+          </div>
+        </article>
+        <article class="dish dish-text" data-categories="vegetarian north-indian">
+          <div class="dish-content">
+            <h3>Paneer Tikka</h3>
+            <p>Yogurt-marinated paneer with peppers, grilled with fragrant spices.</p>
+            <div class="dish-bottom"><span class="dish-tag">North Indian · Vegetarian</span><span class="price">₹260</span></div>
+          </div>
+        </article>
+        <article class="dish dish-text" data-categories="north-indian">
+          <div class="dish-content">
+            <h3>Tandoori Chicken</h3>
+            <p>Yogurt-spiced chicken roasted in the tandoor and served with lemon.</p>
+            <div class="dish-bottom"><span class="dish-tag">North Indian · Tandoor</span><span class="price">₹340</span></div>
           </div>
         </article>
         <article class="dish" data-categories="vegetarian rice-breads">
