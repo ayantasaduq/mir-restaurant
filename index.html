@@ -3,172 +3,349 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Indian favorites at Mir Restaurant, from comforting curries to biryani and dosa." />
+  <meta name="theme-color" content="#29251f" />
   <title>Mir Restaurant — Indian Cuisine</title>
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #29251f;
+      --muted: #716b62;
+      --paper: #faf7f0;
+      --accent: #a64b2a;
+      --accent-dark: #84391f;
+      --cream: #efe6d5;
+    }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      color: #29251f;
-      background: #faf7f0;
+      color: var(--ink);
+      background: var(--paper);
     }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #e6a658;
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 30;
+      top: 8px;
+      left: 8px;
+      padding: 10px 14px;
+      color: white;
+      background: var(--ink);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 8%;
+      color: white;
+      background: var(--ink);
+      box-shadow: 0 3px 14px #00000024;
+    }
+    nav a { text-decoration: none; }
+    .logo { font-weight: bold; font-size: 1.1rem; letter-spacing: 1px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: #f7eee3; }
+    .nav-links a:hover { color: #f0bd83; }
     header {
-      min-height: 90vh;
+      min-height: 78vh;
       color: white;
       display: grid;
       place-items: center;
       text-align: center;
-      padding: 40px 20px;
+      padding: 60px 20px;
       background:
-        linear-gradient(#17130db3, #17130d80),
+        linear-gradient(#17130d99, #17130d6b),
         url("https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1800&q=85")
         center/cover;
     }
-    nav {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 24px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .hero { max-width: 760px; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #f2c99f;
+      font-size: .82rem;
+      font-weight: bold;
+      letter-spacing: .18em;
+      text-transform: uppercase;
     }
-    nav a { color: white; text-decoration: none; margin-left: 22px; }
-    .logo { font-weight: bold; font-size: 1.25rem; letter-spacing: 1px; }
-    .hero h1 { font-family: Georgia, serif; font-size: clamp(3rem, 8vw, 6rem); margin: 0 0 12px; }
-    .hero p { font-size: 1.1rem; }
-    .button {
+    .hero h1 {
+      font: clamp(3.2rem, 8vw, 6.5rem)/.98 Georgia, serif;
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+    .hero h1 span { display: block; }
+    .hero p { margin: 0 auto; max-width: 520px; font-size: 1.15rem; line-height: 1.6; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .button, .button-secondary {
       display: inline-block;
-      margin-top: 18px;
-      padding: 14px 24px;
-      color: #fff;
-      background: #a64b2a;
+      margin-top: 24px;
+      padding: 14px 22px;
+      border: 1px solid transparent;
       border-radius: 4px;
+      font-weight: bold;
       text-decoration: none;
+      transition: background-color .18s ease, transform .18s ease;
     }
-    section { padding: 72px 8%; }
-    h2 { font: 2.4rem Georgia, serif; text-align: center; margin: 0 0 14px; }
-    .intro { text-align: center; max-width: 650px; margin: 0 auto 38px; line-height: 1.7; }
+    .button { color: #fff; background: var(--accent); }
+    .button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .button-secondary { color: white; border-color: #ffffffa6; background: #17130d45; }
+    .button-secondary:hover { background: #ffffff20; transform: translateY(-2px); }
+    section { padding: 76px 8%; }
+    h2 { font: clamp(2rem, 4vw, 2.8rem) Georgia, serif; margin: 0 0 14px; }
+    .section-heading { text-align: center; }
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: bold;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .intro { text-align: center; max-width: 650px; margin: 0 auto 34px; color: var(--muted); line-height: 1.7; }
+    #about { background: white; }
+    .story {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(28px, 6vw, 76px);
+      max-width: 1100px;
+      margin: auto;
+    }
+    .story img { display: block; width: 100%; min-height: 280px; max-height: 420px; object-fit: cover; border-radius: 10px; }
+    .story-copy h2 { text-align: left; }
+    .story-copy p { color: var(--muted); line-height: 1.8; }
+    .story-link { display: inline-block; margin-top: 6px; color: var(--accent-dark); font-weight: bold; text-underline-offset: 4px; }
+    .menu-section { background: var(--paper); }
+    .menu-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 auto 28px;
+    }
+    .menu-filters button {
+      padding: 10px 16px;
+      border: 1px solid #d5c9b8;
+      border-radius: 999px;
+      color: var(--ink);
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
+    .menu-filters button:hover, .menu-filters button[aria-pressed="true"] {
+      border-color: var(--accent);
+      color: white;
+      background: var(--accent);
+    }
+    .menu-status { min-height: 1.5em; margin: -14px auto 20px; color: var(--muted); text-align: center; font-size: .9rem; }
     .menu {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
       gap: 22px;
-      max-width: 1050px;
+      max-width: 1100px;
       margin: auto;
     }
     .dish {
       overflow: hidden;
       background: white;
-      border-radius: 8px;
+      border: 1px solid #eee7dc;
+      border-radius: 10px;
       box-shadow: 0 5px 20px #0000000d;
+      transition: transform .18s ease, box-shadow .18s ease;
     }
-    .dish img {
-      display: block;
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
+    .dish:hover { transform: translateY(-4px); box-shadow: 0 12px 26px #00000016; }
+    .dish[hidden] { display: none; }
+    .dish img { display: block; width: 100%; height: 205px; object-fit: cover; }
+    .dish-content { padding: 20px 22px 22px; }
+    .dish h3 { margin: 0 0 8px; font: 1.35rem Georgia, serif; }
+    .dish p { min-height: 3em; margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
+    .dish-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .dish-tag { color: var(--muted); font-size: .78rem; }
+    .price { color: var(--accent-dark); font-weight: bold; }
+    .contact { color: white; background: var(--ink); text-align: center; }
+    .contact .section-kicker { color: #f2c99f; }
+    .contact p { max-width: 540px; margin: 0 auto; color: #e0d8cc; line-height: 1.8; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding: 22px 8%; color: #c9c1b6; background: #1d1a16; font-size: .9rem; }
+    footer a { color: #f0bd83; text-underline-offset: 3px; }
+    @media (max-width: 700px) {
+      nav { padding: 14px 5%; gap: 12px; }
+      .logo { font-size: .88rem; letter-spacing: .5px; }
+      .nav-links { gap: 12px; font-size: .88rem; }
+      header { min-height: 72vh; }
+      section { padding: 58px 6%; }
+      .story { grid-template-columns: 1fr; }
+      .story img { max-height: 300px; }
+      .story-copy h2 { text-align: center; }
+      .story-copy { text-align: center; }
+      .menu-filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 2px 2px 8px; }
+      .menu-filters button { flex: 0 0 auto; }
+      footer { padding: 20px 6%; }
     }
-    .dish-content { padding: 20px 24px 24px; }
-    .dish h3 { margin: 0 0 8px; }
-    .dish p { color: #716b62; line-height: 1.5; }
-    .price { color: #a64b2a; font-weight: bold; }
-    .contact { background: #29251f; color: white; text-align: center; }
-    .contact p { line-height: 1.8; }
-    footer { padding: 20px; text-align: center; color: #aaa; background: #1d1a16; }
-    @media (max-width: 600px) {
-      nav { padding: 18px 5%; }
-      nav a { margin-left: 6px; font-size: .78rem; }
-      .logo { font-size: .82rem; letter-spacing: .5px; white-space: nowrap; }
-      .hero h1 { font-size: clamp(2rem, 10vw, 3.5rem); }
-      section { padding: 56px 6%; }
+    @media (max-width: 380px) {
+      .logo { font-size: .78rem; }
+      .nav-links { gap: 8px; font-size: .82rem; }
+      .hero h1 { font-size: clamp(2.7rem, 12vw, 3.5rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header id="home">
-    <nav>
-      <div class="logo">MIR RESTAURANT</div>
-      <div>
-        <a href="#menu">Menu</a>
-        <a href="#contact">Contact</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a class="logo" href="#home" aria-label="Mir Restaurant home">MIR RESTAURANT</a>
+    <div class="nav-links">
+      <a href="#about">Our story</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header id="home">
+      <div class="hero">
+        <p class="eyebrow">Indian cuisine, made for sharing</p>
+        <h1><span>Indian</span><span>flavors.</span></h1>
+        <p>From comforting curries to fragrant biryani, discover a little taste of India at Mir.</p>
+        <div class="hero-actions">
+          <a class="button" href="#menu">Explore the menu</a>
+          <a class="button-secondary" href="#about">Our story</a>
+        </div>
       </div>
-    </nav>
-    <div class="hero">
-      <h1>Indian<br />flavors.</h1>
-      <p>Indian favorites, made fresh and served with warmth.</p>
-      <a class="button" href="#menu">Explore our menu</a>
-    </div>
-  </header>
+    </header>
 
-  <section id="about">
-    <h2>Welcome to Mir</h2>
-    <p class="intro">
-      Discover the vibrant flavors of India, from fragrant biryani and
-      comforting curries to freshly grilled tandoori favorites.
-    </p>
-  </section>
+    <section id="about">
+      <div class="story">
+        <img src="images/indian-thali.jpg" alt="A colorful Indian thali served with curries and flatbread" loading="lazy" />
+        <div class="story-copy">
+          <p class="section-kicker">A seat at our table</p>
+          <h2>Good food is better shared</h2>
+          <p>
+            Indian cooking brings together bold spices, comforting favorites,
+            and dishes made for gathering. At Mir, explore familiar classics
+            alongside flavors that invite you to try something new.
+          </p>
+          <a class="story-link" href="#menu">Find your next favorite →</a>
+        </div>
+      </div>
+    </section>
 
-  <section id="menu">
-    <h2>Indian favorites</h2>
-    <p class="intro">A few guest favorites from our kitchen.</p>
-    <div class="menu">
-      <article class="dish">
-        <img src="images/butter-chicken-pot.jpg" alt="Butter chicken curry garnished with cream and herbs in a pan" loading="lazy" />
-        <div class="dish-content">
-          <h3>Butter Chicken</h3>
-          <p>Tender chicken in a creamy tomato and butter sauce, served with naan.</p>
-          <span class="price">₹320</span>
-        </div>
-      </article>
-      <article class="dish">
-        <img src="images/chicken-curry-naan.jpg" alt="Chicken curry served with naan" loading="lazy" />
-        <div class="dish-content">
-          <h3>Chicken Curry with Naan</h3>
-          <p>Tender chicken simmered in a rich spiced tomato curry, served with naan.</p>
-          <span class="price">₹260</span>
-        </div>
-      </article>
-      <article class="dish">
-        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A plate of fragrant biryani rice" loading="lazy" />
-        <div class="dish-content">
-          <h3>Vegetable Biryani</h3>
-          <p>Basmati rice layered with seasonal vegetables, saffron, and spices.</p>
-          <span class="price">₹280</span>
-        </div>
-      </article>
-      <article class="dish">
-        <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Crispy dosa served with chutney" loading="lazy" />
-        <div class="dish-content">
-          <h3>Masala Dosa</h3>
-          <p>Crisp rice crepe filled with spiced potatoes, with chutneys and sambar.</p>
-          <span class="price">₹220</span>
-        </div>
-      </article>
-      <article class="dish">
-        <img src="images/indian-thali.jpg" alt="Indian thali served with curries and flatbread" loading="lazy" />
-        <div class="dish-content">
-          <h3>Indian Thali</h3>
-          <p>A hearty platter of curries, flatbread, and traditional accompaniments.</p>
-          <span class="price">₹240</span>
-        </div>
-      </article>
-      <article class="dish">
-        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A rich chocolate dessert" loading="lazy" />
-        <div class="dish-content">
-          <h3>Chocolate Brownie</h3>
-          <p>Rich chocolate brownie, baked until fudgy and finished with nuts.</p>
-          <span class="price">₹120</span>
-        </div>
-      </article>
-    </div>
-  </section>
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <p class="section-kicker">From the Mir menu</p>
+        <h2>Indian favorites</h2>
+        <p class="intro">Explore comforting curries, vegetarian favorites, and more.</p>
+      </div>
+      <div class="menu-filters" role="group" aria-label="Filter menu dishes">
+        <button type="button" data-filter="all" aria-pressed="true">All dishes</button>
+        <button type="button" data-filter="curries" aria-pressed="false">Curries</button>
+        <button type="button" data-filter="vegetarian" aria-pressed="false">Vegetarian</button>
+        <button type="button" data-filter="rice-breads" aria-pressed="false">Rice &amp; breads</button>
+        <button type="button" data-filter="dessert" aria-pressed="false">Desserts</button>
+      </div>
+      <p class="menu-status" aria-live="polite">Showing all 6 dishes</p>
+      <div class="menu">
+        <article class="dish" data-categories="curries">
+          <img src="images/butter-chicken-pot.jpg" alt="Butter chicken curry garnished with cream and herbs in a pan" loading="lazy" />
+          <div class="dish-content">
+            <h3>Butter Chicken</h3>
+            <p>Tender chicken in a creamy tomato and butter sauce, served with naan.</p>
+            <div class="dish-bottom"><span class="dish-tag">Curry</span><span class="price">₹320</span></div>
+          </div>
+        </article>
+        <article class="dish" data-categories="curries">
+          <img src="images/chicken-curry-naan.jpg" alt="Chicken curry served with naan" loading="lazy" />
+          <div class="dish-content">
+            <h3>Chicken Curry with Naan</h3>
+            <p>Tender chicken simmered in a rich spiced tomato curry, served with naan.</p>
+            <div class="dish-bottom"><span class="dish-tag">Curry</span><span class="price">₹260</span></div>
+          </div>
+        </article>
+        <article class="dish" data-categories="vegetarian rice-breads">
+          <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A plate of fragrant biryani rice" loading="lazy" />
+          <div class="dish-content">
+            <h3>Vegetable Biryani</h3>
+            <p>Basmati rice layered with seasonal vegetables, saffron, and spices.</p>
+            <div class="dish-bottom"><span class="dish-tag">Vegetarian · Rice</span><span class="price">₹280</span></div>
+          </div>
+        </article>
+        <article class="dish" data-categories="vegetarian rice-breads">
+          <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Crispy dosa served with chutney" loading="lazy" />
+          <div class="dish-content">
+            <h3>Masala Dosa</h3>
+            <p>Crisp rice crepe filled with spiced potatoes, with chutneys and sambar.</p>
+            <div class="dish-bottom"><span class="dish-tag">Vegetarian · South Indian</span><span class="price">₹220</span></div>
+          </div>
+        </article>
+        <article class="dish" data-categories="rice-breads">
+          <img src="images/indian-thali.jpg" alt="Indian thali served with curries and flatbread" loading="lazy" />
+          <div class="dish-content">
+            <h3>Indian Thali</h3>
+            <p>A hearty platter of curries, flatbread, and traditional accompaniments.</p>
+            <div class="dish-bottom"><span class="dish-tag">Platter</span><span class="price">₹240</span></div>
+          </div>
+        </article>
+        <article class="dish" data-categories="dessert">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A rich chocolate dessert" loading="lazy" />
+          <div class="dish-content">
+            <h3>Chocolate Brownie</h3>
+            <p>Rich chocolate brownie, baked until fudgy and finished with nuts.</p>
+            <div class="dish-bottom"><span class="dish-tag">Dessert</span><span class="price">₹120</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-  <section class="contact" id="contact">
-    <h2>Visit us</h2>
-    <p>Location, opening hours, and reservations coming soon.</p>
-  </section>
+    <section class="contact" id="visit">
+      <p class="section-kicker">Plan your visit</p>
+      <h2>We look forward to welcoming you</h2>
+      <p>Location, opening hours, and reservations coming soon.</p>
+    </section>
+  </main>
 
-  <footer>© 2026 Mir Restaurant</footer>
+  <footer>
+    <span>© 2026 Mir Restaurant</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll("[data-filter]");
+    const dishes = document.querySelectorAll(".dish");
+    const menuStatus = document.querySelector(".menu-status");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        let visibleCount = 0;
+
+        filterButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+
+        dishes.forEach((dish) => {
+          const matches = filter === "all" || dish.dataset.categories.split(" ").includes(filter);
+          dish.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+
+        menuStatus.textContent = filter === "all"
+          ? `Showing all ${visibleCount} dishes`
+          : `Showing ${visibleCount} ${button.textContent.toLowerCase()} ${visibleCount === 1 ? "dish" : "dishes"}`;
+      });
+    });
+  </script>
 </body>
 </html>
